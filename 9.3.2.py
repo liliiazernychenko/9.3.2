@@ -1,19 +1,14 @@
 import keyboard
 from abc import ABC, abstractmethod
 
-
 class KeyboardListener(ABC):
-
     @abstractmethod
     def on_key_pressed(self, key):
         pass
 
-
 class KeyLogger(KeyboardListener):
-
     def on_key_pressed(self, key):
         print(f"Pressed key: {key}")
-
 
 class KeyFileLogger(KeyboardListener):
 
@@ -23,7 +18,6 @@ class KeyFileLogger(KeyboardListener):
     def on_key_pressed(self, key):
         with open(self.filename, "a", encoding="utf-8") as file:
             file.write(f"{key}\n")
-
 
 class KeyboardSpy:
 
@@ -51,7 +45,6 @@ class KeyboardSpy:
             except Exception as e:
                 print("Error:", e)
                 break
-
 
 if __name__ == "__main__":
 
